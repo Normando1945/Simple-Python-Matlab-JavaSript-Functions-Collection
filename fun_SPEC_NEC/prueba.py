@@ -1,5 +1,4 @@
 import streamlit as st
-import streamlit.components.v1 as components
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -52,7 +51,7 @@ st.sidebar.title("**Welcome to: Seismic Disaggregation Tool for Ecuador 2024 (SD
 st.sidebar.markdown('#### 😎 **About the Authors**')
 with st.sidebar.expander("**Click to read more**"):
     # st.image("https://www.dropbox.com/scl/fi/24umxisfp4tedeqzndj3n/foto.jpg?rlkey=4yrliifi3xjuhbmjbhh1zrjv8&st=widakesu&raw=1",  use_column_width=True)
-    st.image("https://www.dropbox.com/scl/fi/24umxisfp4tedeqzndj3n/foto.jpg?rlkey=4yrliifi3xjuhbmjbhh1zrjv8&st=widakesu&raw=1",  use_container_width=True)
+    st.image("https://www.dropbox.com/scl/fi/24umxisfp4tedeqzndj3n/foto.jpg?rlkey=4yrliifi3xjuhbmjbhh1zrjv8&st=widakesu&raw=1", width="stretch")
        
     st.markdown(
         """
@@ -69,7 +68,7 @@ with st.sidebar.expander("**Click to read more**"):
     )
     
     # st.image("https://www.dropbox.com/scl/fi/fo6wg23mlp0zaykwmhpnt/patricio.jpg?rlkey=vywivzcnki46nyoyy7goyfdtc&st=ck0xll4b&dl&raw=1", use_column_width=True)
-    st.image("https://www.dropbox.com/scl/fi/fo6wg23mlp0zaykwmhpnt/patricio.jpg?rlkey=vywivzcnki46nyoyy7goyfdtc&st=ck0xll4b&dl&raw=1", use_container_width=True)
+    st.image("https://www.dropbox.com/scl/fi/fo6wg23mlp0zaykwmhpnt/patricio.jpg?rlkey=vywivzcnki46nyoyy7goyfdtc&st=ck0xll4b&dl&raw=1", width="stretch")
        
     st.markdown(
         """
@@ -83,7 +82,7 @@ with st.sidebar.expander("**Click to read more**"):
     )
     
     # st.image("https://www.dropbox.com/scl/fi/pqapzmhsdva93urk48gca/jose.jpg?rlkey=w3epr4l9rizrv60f8v3apfem9&st=08d76yga&dl&raw=1", use_column_width=True)
-    st.image("https://www.dropbox.com/scl/fi/pqapzmhsdva93urk48gca/jose.jpg?rlkey=w3epr4l9rizrv60f8v3apfem9&st=08d76yga&dl&raw=1", use_container_width=True)
+    st.image("https://www.dropbox.com/scl/fi/pqapzmhsdva93urk48gca/jose.jpg?rlkey=w3epr4l9rizrv60f8v3apfem9&st=08d76yga&dl&raw=1", width="stretch")
        
     st.markdown(
         """
@@ -101,7 +100,7 @@ with st.sidebar.expander("**Click to read more**"):
     st.sidebar.markdown('#### 🏢 **About the TORREFUERTE**')
     with st.sidebar.expander("**Click to read more**"):
         # st.image("https://www.dropbox.com/scl/fi/h0j8ka62z0vkrxu6lvlei/torrefuerte.png?rlkey=074h6ei1wuti5vsjllj2ep5mc&st=nyb7mr7i&dl&raw=1", use_column_width=True)
-        st.image("https://www.dropbox.com/scl/fi/h0j8ka62z0vkrxu6lvlei/torrefuerte.png?rlkey=074h6ei1wuti5vsjllj2ep5mc&st=nyb7mr7i&dl&raw=1", use_container_width=True)
+        st.image("https://www.dropbox.com/scl/fi/h0j8ka62z0vkrxu6lvlei/torrefuerte.png?rlkey=074h6ei1wuti5vsjllj2ep5mc&st=nyb7mr7i&dl&raw=1", width="stretch")
         st.markdown(
             """
             Expert structural engineering company with highly skilled professionals dedicated to overcoming design and structural challenges. 
@@ -118,7 +117,7 @@ with st.sidebar.expander("**Click to read more**"):
     st.sidebar.markdown('#### 🌎 **About Ecuador**')
     with st.sidebar.expander("**Click to read more**"):
         # st.image("https://www.dropbox.com/scl/fi/6eogj3i8n39lvwq8zmj81/PortadaProyecto-10_PatricioPalacios.png?rlkey=j65628ycr0ncgsy50gsiy4wxu&st=kfhgkoop&dl&raw=1", use_column_width=True)
-        st.image("https://www.dropbox.com/scl/fi/6eogj3i8n39lvwq8zmj81/PortadaProyecto-10_PatricioPalacios.png?rlkey=j65628ycr0ncgsy50gsiy4wxu&st=kfhgkoop&dl&raw=1", use_container_width=True)
+        st.image("https://www.dropbox.com/scl/fi/6eogj3i8n39lvwq8zmj81/PortadaProyecto-10_PatricioPalacios.png?rlkey=j65628ycr0ncgsy50gsiy4wxu&st=kfhgkoop&dl&raw=1", width="stretch")
         st.markdown(
             """
             Ecuador, located on the west coast of South America, is renowned for its stunning natural beauty, megadiversity, and vibrant culture. From the lush Amazon rainforest to the breathtaking Andes mountains and the beautiful beaches of the Pacific coast, Ecuador offers a diverse range of landscapes and ecosystems.
@@ -179,15 +178,16 @@ with col2:
         )
     j1, j2, j3 = st.columns([0.2,1,0.2])
     with j1:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
     with j2:
-        components.html(
+        st.iframe(
             """
             <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support Me on Ko-fi', '#29abe0', 'H2H111V2R3');kofiwidget2.draw();</script> 
             """,
+            height=150,
         )
     with j3:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
         
 
 #############################################################################################################################
@@ -200,7 +200,7 @@ j1, j2 = st.columns([1,2])
 with j1:
     image_path = 'https://www.dropbox.com/scl/fi/94qin1gz0946us9zd2hxm/SDTE2024.2.jpg?rlkey=16w1vvnp6i52wewz4z881rrxi&st=f7es9y33&dl&raw=1'
     # st.image(image_path, use_column_width=True)
-    st.image(image_path, use_container_width=True)
+    st.image(image_path, width="stretch")
 
 with j2:
     st.markdown(
@@ -263,7 +263,7 @@ st.markdown(
 
 
 # st.image(image_path, use_column_width=True)
-st.image(image_path, use_container_width=True)
+st.image(image_path, width="stretch")
 
 with st.expander("**Click to read more**"):
     st.markdown(
@@ -356,13 +356,13 @@ if uploaded_file is not None and uploaded_file2 is not None:
 #############################################################################################################################
     col1, col2, col3, col4 = st.columns([1,1,1,1])
     with col1:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
     with col2:
         st.metric(label= "Latitude",value=f"{LAT:.5f}", delta='')
     with col3:
         st.metric(label= "Longitude",value=f"{LON:.5f}", delta='')
     with col4:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
 
     ecuador_tz = pytz.timezone('America/Guayaquil')
     current_time = datetime.now(ecuador_tz)
@@ -370,8 +370,8 @@ if uploaded_file is not None and uploaded_file2 is not None:
     
     
     ############################# Map of the Location of for the Dissagregation Analysis #####################################
-    LaT = [LON]                                                                         # Longitud extracted from the .ini file.
-    LoN = [LAT]                                                                         # Latitude extracted from the .ini file.
+    LaT = [LAT]                                                                         # Latitude extracted from the .ini file.
+    LoN = [LON]                                                                         # Longitude extracted from the .ini file.
     Disagre = [Dia_mes_ano]                                                             # Date.
 
     from World_MAP_LAT_LON import World_Map_LAT_LON                                     # World Map Function imported

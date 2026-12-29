@@ -6,7 +6,6 @@ from openpyxl.styles import Font, Color
 import openpyxl
 from PIL import Image  
 import streamlit as st
-import streamlit.components.v1 as components
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
@@ -46,26 +45,26 @@ def Code_dissagregation(df, LAT, LON, file_csv_name, folder_path, project_name):
     st.markdown("In the **.csv** file you uploaded, the following Intensity Measure Types (IMT) are found:")
     col1, col2, col3 = st.columns([0.3,1,0.3])
     with col1:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
     with col2:
         imts_file = pd.DataFrame(Accel).transpose()
         st.write(imts_file)
     with col3:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
     
     # Display TRT values found in the uploaded .csv file in a row format using a centered table
     st.markdown('**TRT Values:**')
     st.markdown("In the **.csv** file you uploaded, the following Seismic Return Periods (TR) are found for each value of IMT:")
     col1, col2, col3 = st.columns([0.60,1,0.60])
     with col1:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
     with col2:
         values_POE = df_grouped['Return Period'].unique()
         values_RETURT = np.around((1/(1-(1 - values_POE)**(1/50))))
         dataF_values_RETURN = pd.DataFrame(values_RETURT).transpose()
         st.write(dataF_values_RETURN)
     with col3:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
 
     
     num_imts = len(Accel)                                                           # number of selected IMT's [nomalie use the all  IMT's contained in "Accel"]
@@ -334,12 +333,12 @@ def Code_dissagregation(df, LAT, LON, file_csv_name, folder_path, project_name):
     # Display Table's of Means of each IMT
     col1, col2, col3 = st.columns([0.08,1,0.08])
     with col1:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
     with col2:
         TRT_Rmeans_Mmeans_IMTs = pd.concat(all_means, ignore_index=True)
         st.write(TRT_Rmeans_Mmeans_IMTs)
     with col3:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
         
         
         
@@ -412,9 +411,9 @@ def Code_dissagregation(df, LAT, LON, file_csv_name, folder_path, project_name):
     ############################################# Display one of the saved images #############################################
     if images:
         st.markdown('**Sample Result:**')
-        st.image(images["image0"], caption='Sample Disaggregation Plot')
-        st.image(images["image4"], caption='Sample Disaggregation Plot')
-        st.image(images["image5"], caption='Sample Disaggregation Plot')
+        for key in ("image0", "image4", "image5"):          # image4 and image5 only exist with 4 or more return periods
+            if key in images:
+                st.image(images[key], caption='Sample Disaggregation Plot')
 
     return TRT_Rmeans_Mmeans_IMT, all_means
 

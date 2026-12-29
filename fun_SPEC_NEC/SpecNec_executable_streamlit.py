@@ -1,5 +1,4 @@
 import streamlit as st
-import streamlit.components.v1 as components
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -48,7 +47,7 @@ st.sidebar.markdown(f"**Current Date and Time in Quito, Ecuador:**\n\n{formatted
 st.sidebar.markdown('#### 😎 **About the Author**')
 with st.sidebar.expander("**Click to read more**"):
     # st.image("https://www.dropbox.com/scl/fi/24umxisfp4tedeqzndj3n/foto.jpg?rlkey=4yrliifi3xjuhbmjbhh1zrjv8&st=widakesu&raw=1",  use_column_width=True)
-    st.image("https://www.dropbox.com/scl/fi/24umxisfp4tedeqzndj3n/foto.jpg?rlkey=4yrliifi3xjuhbmjbhh1zrjv8&st=widakesu&raw=1",  use_container_width=True)
+    st.image("https://www.dropbox.com/scl/fi/24umxisfp4tedeqzndj3n/foto.jpg?rlkey=4yrliifi3xjuhbmjbhh1zrjv8&st=widakesu&raw=1", width="stretch")
        
     st.markdown(
         """
@@ -66,7 +65,7 @@ with st.sidebar.expander("**Click to read more**"):
 
     st.markdown('📘 **More Information about my New Book**')
     # st.image("https://www.dropbox.com/scl/fi/o9os3igy46ynjzw2stt1a/Structural-Engineering2.png?rlkey=so80xqe0zuj3ilsdlwm4awkmz&st=9v750dgq&raw=1", use_column_width=True)
-    st.image("https://www.dropbox.com/scl/fi/o9os3igy46ynjzw2stt1a/Structural-Engineering2.png?rlkey=so80xqe0zuj3ilsdlwm4awkmz&st=9v750dgq&raw=1", use_container_width=True)
+    st.image("https://www.dropbox.com/scl/fi/o9os3igy46ynjzw2stt1a/Structural-Engineering2.png?rlkey=so80xqe0zuj3ilsdlwm4awkmz&st=9v750dgq&raw=1", width="stretch")
     st.markdown(
         """
         <div style="text-align: center;">
@@ -91,7 +90,7 @@ with st.sidebar.expander("**Click to read more**"):
     st.sidebar.markdown('#### 🎓 **About the PUCE University**')
     with st.sidebar.expander("**Click to read more**"):
         # st.image("https://conexion.puce.edu.ec/wp-content/uploads/2021/11/M7A4696-1024x683.jpg", use_column_width=True)
-        st.image("https://conexion.puce.edu.ec/wp-content/uploads/2021/11/M7A4696-1024x683.jpg", use_container_width=True)
+        st.image("https://conexion.puce.edu.ec/wp-content/uploads/2021/11/M7A4696-1024x683.jpg", width="stretch")
         st.markdown(
             """
             The Pontifical Catholic University of Ecuador (PUCE), founded in 1946, is one of the most prestigious universities in Ecuador. It offers a wide range of undergraduate and postgraduate programs across various disciplines, fostering a rich environment for research and academic excellence. The university is dedicated to the holistic development of its students, emphasizing both academic rigor and ethical values.
@@ -113,7 +112,7 @@ with st.sidebar.expander("**Click to read more**"):
     st.sidebar.markdown('#### 🌎 **About Ecuador**')
     with st.sidebar.expander("**Click to read more**"):
         # st.image("https://www.dropbox.com/scl/fi/6eogj3i8n39lvwq8zmj81/PortadaProyecto-10_PatricioPalacios.png?rlkey=j65628ycr0ncgsy50gsiy4wxu&st=kfhgkoop&dl&raw=1", use_column_width=True)
-        st.image("https://www.dropbox.com/scl/fi/6eogj3i8n39lvwq8zmj81/PortadaProyecto-10_PatricioPalacios.png?rlkey=j65628ycr0ncgsy50gsiy4wxu&st=kfhgkoop&dl&raw=1", use_container_width=True)
+        st.image("https://www.dropbox.com/scl/fi/6eogj3i8n39lvwq8zmj81/PortadaProyecto-10_PatricioPalacios.png?rlkey=j65628ycr0ncgsy50gsiy4wxu&st=kfhgkoop&dl&raw=1", width="stretch")
         st.markdown(
             """
             Ecuador, located on the west coast of South America, is renowned for its stunning natural beauty, megadiversity, and vibrant culture. From the lush Amazon rainforest to the breathtaking Andes mountains and the beautiful beaches of the Pacific coast, Ecuador offers a diverse range of landscapes and ecosystems.
@@ -168,15 +167,16 @@ with col2:
         )
     j1, j2, j3 = st.columns([0.2,1,0.2])
     with j1:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
     with j2:
-        components.html(
+        st.iframe(
             """
             <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support Me on Ko-fi', '#29abe0', 'H2H111V2R3');kofiwidget2.draw();</script> 
             """,
+            height=150,
         )
     with j3:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
 
 
 # ######################################################## Author ########################################################
@@ -245,7 +245,7 @@ with st.expander("**Click to read more**"):
         image_path = 'https://www.dropbox.com/scl/fi/f1ha8s6021wyf432j0f2f/Chapter1_portada.gif?rlkey=m0iozpmg7rz5p59t6z8jggnfa&st=ice80to1&raw=1'
         # image_path = 'https://raw.githubusercontent.com/Normando1945/Simple-Python-Matlab-JavaSript-Functions-Collection/main/fun_SPEC_NEC/Chapter1_portada.gif'
         # st.image(image_path, use_column_width=True)
-        st.image(image_path, use_container_width=True)
+        st.image(image_path, width="stretch")
         
         st.markdown(
             """
@@ -419,7 +419,7 @@ st.markdown('##### 📊 **Response Spectra [Elastic and Inelastic]**')
 col1, col2 = st.columns([1, 3])
 with col1:
     # st.image(random_gif, use_column_width=True)
-    st.image(random_gif, use_container_width=True)
+    st.image(random_gif, width="stretch")
 with col2:
     with st.chat_message("assistant"):
         st.write(random_message)
