@@ -1,5 +1,4 @@
 import streamlit as st
-import streamlit.components.v1 as components
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -45,7 +44,7 @@ st.sidebar.markdown(f"**Current Date and Time in Quito, Ecuador:**\n\n{formatted
 st.sidebar.markdown('#### 😎 **About the Author**')
 with st.sidebar.expander("**Click to read more**"):
     # st.image("https://www.dropbox.com/scl/fi/24umxisfp4tedeqzndj3n/foto.jpg?rlkey=4yrliifi3xjuhbmjbhh1zrjv8&st=widakesu&raw=1",  use_column_width=True)
-    st.image("https://www.dropbox.com/scl/fi/24umxisfp4tedeqzndj3n/foto.jpg?rlkey=4yrliifi3xjuhbmjbhh1zrjv8&st=widakesu&raw=1",  use_container_width=True)
+    st.image("https://www.dropbox.com/scl/fi/24umxisfp4tedeqzndj3n/foto.jpg?rlkey=4yrliifi3xjuhbmjbhh1zrjv8&st=widakesu&raw=1", width="stretch")
        
     st.markdown(
         """
@@ -63,7 +62,7 @@ with st.sidebar.expander("**Click to read more**"):
 
     st.markdown('📘 **More Information about my New Book**')
     # st.image("https://www.dropbox.com/scl/fi/o9os3igy46ynjzw2stt1a/Structural-Engineering2.png?rlkey=so80xqe0zuj3ilsdlwm4awkmz&st=9v750dgq&raw=1", use_column_width=True)
-    st.image("https://www.dropbox.com/scl/fi/o9os3igy46ynjzw2stt1a/Structural-Engineering2.png?rlkey=so80xqe0zuj3ilsdlwm4awkmz&st=9v750dgq&raw=1", use_container_width=True)
+    st.image("https://www.dropbox.com/scl/fi/o9os3igy46ynjzw2stt1a/Structural-Engineering2.png?rlkey=so80xqe0zuj3ilsdlwm4awkmz&st=9v750dgq&raw=1", width="stretch")
     st.markdown(
         """
         <div style="text-align: center;">
@@ -88,7 +87,7 @@ with st.sidebar.expander("**Click to read more**"):
     st.sidebar.markdown('#### 🎓 **About the PUCE University**')
     with st.sidebar.expander("**Click to read more**"):
         # st.image("https://conexion.puce.edu.ec/wp-content/uploads/2021/11/M7A4696-1024x683.jpg", use_column_width=True)
-        st.image("https://conexion.puce.edu.ec/wp-content/uploads/2021/11/M7A4696-1024x683.jpg", use_container_width=True)
+        st.image("https://conexion.puce.edu.ec/wp-content/uploads/2021/11/M7A4696-1024x683.jpg", width="stretch")
         st.markdown(
             """
             The Pontifical Catholic University of Ecuador (PUCE), founded in 1946, is one of the most prestigious universities in Ecuador. It offers a wide range of undergraduate and postgraduate programs across various disciplines, fostering a rich environment for research and academic excellence. The university is dedicated to the holistic development of its students, emphasizing both academic rigor and ethical values.
@@ -110,7 +109,7 @@ with st.sidebar.expander("**Click to read more**"):
     st.sidebar.markdown('#### 🌎 **About Ecuador**')
     with st.sidebar.expander("**Click to read more**"):
         # st.image("https://d3rhcahk56mofm.cloudfront.net/eyJrZXkiOiJtZWRpYS9iYzMyODNlYS0yYjI1LTRmYWEtYTA2Yy0xM2VlODhmMjhiMjEuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjozMDcuNSwiaGVpZ2h0IjozNzAuNX0sIndlYnAiOnsibG9zc2xlc3MiOmZhbHNlLCJxdWFsaXR5Ijo4MCwibmVhckxvc3NsZXNzIjpmYWxzZSwic21hcnRTdWJzYW1wbGUiOmZhbHNlfX19", use_column_width=True)
-        st.image("https://d3rhcahk56mofm.cloudfront.net/eyJrZXkiOiJtZWRpYS9iYzMyODNlYS0yYjI1LTRmYWEtYTA2Yy0xM2VlODhmMjhiMjEuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjozMDcuNSwiaGVpZ2h0IjozNzAuNX0sIndlYnAiOnsibG9zc2xlc3MiOmZhbHNlLCJxdWFsaXR5Ijo4MCwibmVhckxvc3NsZXNzIjpmYWxzZSwic21hcnRTdWJzYW1wbGUiOmZhbHNlfX19", use_container_width=True)
+        st.image("https://d3rhcahk56mofm.cloudfront.net/eyJrZXkiOiJtZWRpYS9iYzMyODNlYS0yYjI1LTRmYWEtYTA2Yy0xM2VlODhmMjhiMjEuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjozMDcuNSwiaGVpZ2h0IjozNzAuNX0sIndlYnAiOnsibG9zc2xlc3MiOmZhbHNlLCJxdWFsaXR5Ijo4MCwibmVhckxvc3NsZXNzIjpmYWxzZSwic21hcnRTdWJzYW1wbGUiOmZhbHNlfX19", width="stretch")
         st.markdown(
             """
             Ecuador, located on the west coast of South America, is renowned for its stunning natural beauty, megadiversity, and vibrant culture. From the lush Amazon rainforest to the breathtaking Andes mountains and the beautiful beaches of the Pacific coast, Ecuador offers a diverse range of landscapes and ecosystems.
@@ -171,15 +170,16 @@ with col2:
         )
     j1, j2, j3 = st.columns([0.2,1,0.2])
     with j1:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
     with j2:
-        components.html(
+        st.iframe(
             """
             <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support Me on Ko-fi', '#29abe0', 'H2H111V2R3');kofiwidget2.draw();</script> 
             """,
+            height=150,
         )
     with j3:
-        st.metric(label= "",value="")
+        st.metric(label="spacer", value="", label_visibility="hidden")
 
 ######################################################## Description ########################################################
 st.markdown(
@@ -201,7 +201,7 @@ with st.expander("**Click to read more**"):
         # image_path = 'https://raw.githubusercontent.com/Normando1945/Simple-Python-Matlab-JavaSript-Functions-Collection/main/fun_SPEC_NEC/Chapter1_portada.gif'
         image_path = 'https://www.dropbox.com/scl/fi/f1ha8s6021wyf432j0f2f/Chapter1_portada.gif?rlkey=m0iozpmg7rz5p59t6z8jggnfa&st=ice80to1&raw=1'
         # st.image(image_path, use_column_width=True)
-        st.image(image_path, use_container_width=True)
+        st.image(image_path, width="stretch")
         
         st.markdown(
             """
@@ -345,7 +345,7 @@ else:
         "https://media0.giphy.com/media/l46CyJmS9KUbokzsI/200.webp?cid=ecf05e47p7yoa7op690nbgwgkure3taa6lkosgjcx1ne97d2&ep=v1_gifs_search&rid=200.webp&ct=g",
         "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTR5Z3phcnZrb3FuMTNjN2gwZWJuY3RjYnR6ZG5pNjdrYmhwa2JxMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TNYy8aY7yateU/giphy.webp",
         "https://media1.giphy.com/media/z8rEcJ6I0hiUM/200.webp?cid=ecf05e47tbus30qqlv4zn20qz98yaruncas11gxsxn5nbmu4&ep=v1_gifs_search&rid=200.webp&ct=g",
-        "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjBpajhpNHU3MXd5eHpxNGJ3NDRwdGJyZ2RvaXdybmdyY2R3NHJtYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/27EhcDHnlkw1O/200.webp"
+        "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjBpajhpNHU3MXd5eHpxNGJ3NDRwdGJyZ2RvaXdybmdyY2R3NHJtYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/27EhcDHnlkw1O/200.webp",
         "https://media0.giphy.com/media/KBaxHrT7rkeW5ma77z/200.webp?cid=790b7611xshnf2t6ods2oiu3d29uqt9t9jxjg3rqkz5p61wo&ep=v1_gifs_search&rid=200.webp&ct=g",
         "https://media1.giphy.com/media/8bM31J3aa0OWScU0r0/200.webp?cid=ecf05e4703logri2kf23l9iwbdhp8jrb9vk5e6998unhwylr&ep=v1_gifs_search&rid=200.webp&ct=g",
         "https://media4.giphy.com/media/wRwPiWQFz8dEV58TEI/200.webp?cid=ecf05e47gx5ekqjovmh2fkj4kvdzb7jf1teuq0bgzm1qe4uj&ep=v1_gifs_search&rid=200.webp&ct=g",
@@ -366,7 +366,7 @@ else:
         col1,col2,col3 = st.columns([1,2,1])
         with col2:
             # st.image(np.random.choice(error_gifs), use_column_width=False, width=350)
-            st.image(np.random.choice(error_gifs), use_container_width=False, width=350)
+            st.image(np.random.choice(error_gifs), width=350)
     else:        
 
         ################################################ Parameters #################################################
@@ -380,7 +380,7 @@ else:
 
         ################################################ Code #################################################
         ti  = TG        
-        dt = ti[1] - ti[0]
+        dt = float(ti[1, 0] - ti[0, 0])
         K = (2 * np.pi / T) ** 2 * M
 
         xn1 = np.zeros((len(SG), 1))
@@ -390,11 +390,11 @@ else:
 
         xn1[0, 0] = xo
         xvn1[0, 0] = xvo
-        xan1[0, 0] = ((-SG[0] * M) - 2 * zi * (2*np.pi / T) * M * xvo - (np.pi / T) ** 2 * xo) * 1 / M
+        xan1[0, 0] = ((-SG[0, 0] * M) - 2 * zi * (2*np.pi / T) * M * xvo - (np.pi / T) ** 2 * xo) * 1 / M
 
         for i in range(1, len(SG)):
             xn1[i, 0] = xn1[i - 1, 0] + (dt * xvn1[i - 1, 0]) + (dt ** 2 / 2 * xan1[i - 1, 0])
-            xan1[i, 0] = 1 / (M + (1 / 2) * (2 * zi * (2*np.pi / T) * M * dt)) * ((-SG[i] * M) - K * xn1[i] - 2 * zi * (2*np.pi / T) * M * (xvn1[i - 1] + dt * (1 - (1 / 2)) * xan1[i - 1]))
+            xan1[i, 0] = 1 / (M + (1 / 2) * (2 * zi * (2*np.pi / T) * M * dt)) * ((-SG[i, 0] * M) - K * xn1[i, 0] - 2 * zi * (2*np.pi / T) * M * (xvn1[i - 1, 0] + dt * (1 - (1 / 2)) * xan1[i - 1, 0]))
             xvn1[i, 0] = xvn1[i - 1, 0] + dt * ((1 - (1 / 2)) * xan1[i - 1, 0] + (1 / 2) * xan1[i, 0])
             at[i, 0] = xan1[i, 0] + SG[i][0]
 
@@ -446,7 +446,7 @@ else:
         col1, col2 = st.columns([1, 3])
         with col1:
             # st.image(random_gif, use_column_width=True)
-            st.image(random_gif, use_container_width=True)
+            st.image(random_gif, width="stretch")
         with col2:
             with st.chat_message("assistant"):
                 st.write(random_message)
@@ -460,7 +460,7 @@ else:
 
         ax1.plot(ti, Sgg, color=(0, 0, 0), marker='+', markersize=0, markerfacecolor='w',
                 markeredgewidth=0, linewidth=scale_line, alpha=1.0, label='Seismic Record')
-        ax1.set_xlim([0, (max(ti))])
+        ax1.set_xlim([0, TG[-1, 0]])
         ax1.set_title(f'Seismic Record ({record})', fontsize=7, color=(0, 0, 1))
         ax1.set_xlabel('Time [s]', rotation=0, fontsize=7, color=(0, 0, 0))
         ax1.set_ylabel('Amplitude [g]', rotation=90, fontsize=7, color=(0, 0, 0))
@@ -473,7 +473,7 @@ else:
 
         ax2.plot(ti, xn1, color=(0, 0, 1), marker='+', markersize=0, markerfacecolor='w',
                 markeredgewidth=0, linewidth=scale_line, alpha=0.5, label='Displacement')
-        ax2.set_xlim([0, (max(ti))])
+        ax2.set_xlim([0, TG[-1, 0]])
         ax2.set_title(f'Displacement ({record})', fontsize=7, color=(0, 0, 1))
         ax2.set_xlabel('Time [s]', rotation=0, fontsize=7, color=(0, 0, 0))
         ax2.set_ylabel('Amplitude [X]', rotation=90, fontsize=7, color=(0, 0, 0))
@@ -486,7 +486,7 @@ else:
 
         ax3.plot(ti, xvn1, color=(1, 0, 0), marker='+', markersize=0, markerfacecolor='w',
                 markeredgewidth=0, linewidth=scale_line, alpha=0.5, label='Velocity')
-        ax3.set_xlim([0, (max(ti))])
+        ax3.set_xlim([0, TG[-1, 0]])
         ax3.set_title(f'Velocity ({record})', fontsize=7, color=(0, 0, 1))
         ax3.set_xlabel('Time [s]', rotation=0, fontsize=7, color=(0, 0, 0))
         ax3.set_ylabel('Amplitude [V]', rotation=90, fontsize=7, color=(0, 0, 0))
@@ -503,7 +503,7 @@ else:
                 markeredgewidth=0, linewidth=scale_line, alpha=0.5,label= f'Acceleration Response [B-Newmark]')
         ax4.plot(ti, At, color=(1, 0, 0), marker='+', linestyle = '--', markersize=0, markerfacecolor='w',               
                 markeredgewidth=0, linewidth=scale_line, alpha=1.0,label= f'Total Acceleration Response [B-Newmark]')
-        ax4.set_xlim([0, (max(ti))])                                                                                     
+        ax4.set_xlim([0, TG[-1, 0]])                                                                                     
         ax4.set_title(f'Acceleration ({record})', fontsize=7, color=(0, 0, 1))                                                         
         ax4.set_xlabel('Time [s]', rotation=0, fontsize=7, color=(0, 0, 0))                                                
         ax4.set_ylabel('Acceleration [g]', rotation=90, fontsize=7, color=(0, 0, 0))                                          

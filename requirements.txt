@@ -1,12 +1,12 @@
-streamlit
-openpyxl
-Pillow
+# Upper bounds are the versions the apps were last tested with (Dec 2026)
+streamlit>=1.69,<1.70
+numpy<2.7
+pandas<3.2
+matplotlib<3.12
+scipy<1.19
+folium<1.1
+openpyxl<3.2
+Pillow<14
+pytz
 IPython
-folium
-numpy
-pandas
-matplotlib
-scipy
 requests
-
-
